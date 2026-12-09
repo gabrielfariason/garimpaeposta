@@ -555,3 +555,23 @@ html, body { overflow-x: hidden; }
 }
 @media (min-width: 1600px) { #tela, .topo { max-width: 1480px; } }
 @media (min-width: 1900px) { #tela, .topo { max-width: 1720px; } }
+
+/* ===== entrar / criar conta ===== */
+.abas-entrar { margin: 16px 0 6px; }
+.cartao-entrar form label { display: grid; gap: 6px; text-align: left; }
+.campo-senha { position: relative; }
+.campo-senha input { width: 100%; padding-right: 48px; }
+.ver-senha { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: 0; background: none; border-radius: 10px; cursor: pointer; color: var(--tinta2); display: grid; place-items: center; }
+.ver-senha svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.ver-senha.on { color: var(--ouro2); }
+.ou { display: flex; align-items: center; gap: 10px; margin: 14px 0 10px; color: var(--tinta2); font-size: 12px; }
+.ou::before, .ou::after { content: ""; flex: 1; height: 1px; background: rgba(23,18,12,.12); }
+.erro-entrar { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: rgba(255,107,94,.14); color: var(--coral2); font-size: 13.5px; font-weight: 600; text-align: left; }
+.voltar-entrar { display: block; border: 0; background: none; color: var(--tinta2); font: 600 13px var(--sans); cursor: pointer; margin: 6px 0 2px; padding: 0; }
+.titulo-passo { font-family: var(--serif); font-weight: 500; font-size: 26px; margin: 6px 0 4px; }
+.codigo-caixas { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 14px 0 12px; }
+.codigo-caixas input { height: 58px; text-align: center; font: 700 26px var(--sans) !important; padding: 0; border-radius: 14px; }
+.codigo-caixas input:focus { border-color: var(--ouro2); box-shadow: 0 0 0 3px rgba(245,184,46,.3); }
+.cartao-senha { max-width: 440px; }
+.cartao-senha form label { display: grid; gap: 6px; }
+.cartao-entrar .dica.centro { margin-top: 12px; }
