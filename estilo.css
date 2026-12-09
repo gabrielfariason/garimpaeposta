@@ -393,7 +393,6 @@ html, body { overflow-x: hidden; }
   .janela-fundo.on .janela { transform: none; opacity: 1; }
   .janela .puxador { display: none; }
 }
-@media (min-width: 1360px) { .tela-hoje .lista { grid-template-columns: repeat(4, 1fr); } }
 @media (min-width: 1024px) {
   .tela-hoje .resumo { display: grid; gap: 10px; }
   .tela-hoje .resumo .ajuda { position: absolute; top: 10px; right: 10px; }
@@ -512,3 +511,47 @@ html, body { overflow-x: hidden; }
   #story-dia { text-align: center; }
   .faixa-plano { text-align: center; }
 }
+
+/* ===== computador: lateral maior, legível e que se adapta à altura da tela ===== */
+@media (min-width: 1024px) {
+  .tela-hoje { grid-template-columns: 330px minmax(0, 1fr); column-gap: 32px; }
+  .tela-hoje > .cabecalho { position: static; max-height: none; overflow: visible; padding: 22px; }
+  .tela-hoje > .cabecalho.fixa { position: sticky; top: 96px; }
+  .tela-hoje > .cabecalho h2 { font-size: 32px; margin-bottom: 14px; }
+  .tela-hoje .lista { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+
+  /* resumo em duas colunas lado a lado */
+  .tela-hoje .resumo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 16px; margin: 0 0 12px; }
+  .tela-hoje .resumo-item b { font-size: 24px; }
+  .tela-hoje .resumo-item span { font-size: 12.5px; line-height: 1.3; }
+  .tela-hoje .resumo .ajuda { top: 8px; right: 8px; }
+
+  .tela-hoje .linha-busca .busca { padding: 4px 14px; }
+  .tela-hoje .linha-busca .busca input { font-size: 15px !important; }
+
+  .lado-titulo { font-size: 12.5px; margin: 20px 0 10px; letter-spacing: .08em; }
+  .tela-hoje #filtros { gap: 10px; }
+  .tela-hoje #filtros .chip, .gb { height: 44px; font-size: 14px; border-radius: 14px; }
+  .tela-hoje #filtros .chip { display: flex; align-items: center; justify-content: center; padding: 0 8px; }
+  .grade-botoes { gap: 10px; }
+  .grade-botoes.g4 { gap: 8px; }
+  .grade-botoes.g4 .gb { font-size: 13px; padding: 0 4px; }
+  .gb-escolha { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; background: #fff; color: var(--tinta); }
+  .gb-escolha i { font-style: normal; color: var(--ouro2); font-size: 13px; }
+  .linha-chave { font-size: 14px; padding: 12px 14px; }
+  .linha-chave input { width: 18px; height: 18px; accent-color: var(--ouro2); }
+
+  /* janela de nichos em grade */
+  .grade-nichos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
+  .grade-nichos .gb { height: 46px; white-space: normal; line-height: 1.2; }
+  .janela:has(.grade-nichos) { max-width: 640px; }
+}
+/* notebook com pouca altura: lateral mais compacta */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .tela-hoje > .cabecalho { padding: 18px; }
+  .tela-hoje > .cabecalho h2 { font-size: 28px; margin-bottom: 10px; }
+  .lado-titulo { margin: 14px 0 8px; }
+  .tela-hoje #filtros .chip, .gb { height: 40px; }
+}
+@media (min-width: 1600px) { #tela, .topo { max-width: 1480px; } }
+@media (min-width: 1900px) { #tela, .topo { max-width: 1720px; } }
