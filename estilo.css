@@ -353,3 +353,4 @@ html, body { overflow-x: hidden; }
 .faixa-avisos small { color: var(--tinta2); font-size: 12px; }
 .faixa-avisos a { font-weight: 700; font-size: 13px; text-decoration: none; background: var(--tinta); color: #fff; padding: 7px 12px; border-radius: 99px; }
 .faixa-avisos button { border: 0; background: none; color: var(--tinta2); cursor: pointer; font-size: 14px; }
+.conheca { display: block; margin-top: 14px; font-size: 13px; font-weight: 700; text-decoration: none; color: var(--ouro3); text-align: center; }

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Garimpa e Posta · Ofertas prontas com o seu link de afiliado</title>
+<meta name="description" content="O robô garimpa as melhores ofertas da Shopee, Mercado Livre, Amazon e Magalu a cada 10 minutos e entrega tudo pronto com a SUA tag: WhatsApp em 1 toque, artes e Telegram automático.">
+<meta property="og:title" content="Garimpa e Posta · Ofertas prontas com o seu link de afiliado">
+<meta property="og:description" content="Pare de caçar oferta. O app garimpa, coloca a sua tag e você só posta.">
+<meta property="og:image" content="img/story.jpg">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="icon" href="../icones/icone-32.png">
+<link rel="apple-touch-icon" href="../icones/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --creme: #F7F4EE; --tinta: #17120C; --tinta2: #5B5246; --ouro: #F5B82E; --ouro2: #D98E04; --ouro3: #8A5A00;
+  --coral: #FF6B5E; --verde: #1FAF5A; --vidro: rgba(255,253,248,.62); --borda: rgba(255,255,255,.8);
+  --sombra: 0 18px 50px -20px rgba(60,40,10,.35), 0 2px 8px -2px rgba(60,40,10,.08);
+  --serif: "Bodoni Moda", Georgia, serif; --sans: Inter, system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--creme); color: var(--tinta); font: 16px/1.55 var(--sans); overflow-x: hidden; touch-action: manipulation; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+.fundo { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(55% 40% at 8% 0%, rgba(245,184,46,.32), transparent 70%),
+              radial-gradient(45% 35% at 100% 20%, rgba(255,107,94,.18), transparent 70%),
+              radial-gradient(60% 45% at 50% 100%, rgba(245,184,46,.18), transparent 70%); }
+.vidro { background: var(--vidro); border: 1px solid var(--borda); box-shadow: var(--sombra); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); }
+.serif { font-family: var(--serif); font-weight: 500; letter-spacing: -.015em; }
+.wrap { width: min(1100px, 100% - 40px); margin: 0 auto; }
+section { padding: 70px 0; }
+h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 6vw, 48px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -.02em; }
+.sub { color: var(--tinta2); font-size: 18px; max-width: 620px; }
+.centro { text-align: center; } .centro .sub { margin: 0 auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 15px 24px; border-radius: 99px; font-weight: 700; font-size: 16px; text-decoration: none; border: 0; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.btn:active { transform: scale(.97); }
+.btn.primario { background: linear-gradient(135deg, var(--ouro), var(--ouro2)); color: #fff; box-shadow: 0 12px 30px -10px rgba(217,142,4,.8); }
+.btn.primario:hover { box-shadow: 0 16px 36px -10px rgba(217,142,4,.95); transform: translateY(-1px); }
+.btn.claro { background: rgba(255,255,255,.75); border: 1px solid rgba(23,18,12,.1); color: var(--tinta); }
+.selo { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; color: var(--ouro3); }
+
+/* topo */
+.topo { position: sticky; top: 10px; z-index: 30; margin-top: 10px; }
+.topo .wrap { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 10px 16px; border-radius: 22px; }
+.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.marca img { width: 34px; height: 34px; }
+.marca span { font-family: var(--serif); font-size: 21px; white-space: nowrap; }
+@media (max-width: 420px) { .marca span { font-size: 18px; } .marca img { width: 28px; height: 28px; } .topo .btn { padding: 9px 13px; font-size: 13px; white-space: nowrap; } }
+.marca i { color: var(--coral); font-style: normal; }
+.topo .btn { padding: 10px 16px; font-size: 14px; }
+.topo nav { display: flex; gap: 6px; align-items: center; }
+.topo nav a.link { font-size: 14px; font-weight: 600; text-decoration: none; padding: 8px 10px; color: var(--tinta2); }
+@media (max-width: 640px) { .topo nav a.link { display: none; } }
+
+/* hero */
+.hero { padding: 50px 0 40px; }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+.hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(40px, 8vw, 68px); line-height: 1.02; letter-spacing: -.03em; margin: 16px 0 18px; }
+.hero h1 em { font-style: normal; background: linear-gradient(120deg, var(--ouro2), var(--coral)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .sub { font-size: 19px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 14px; }
+.miudo { font-size: 13px; color: var(--tinta2); }
+.lojas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.lojas span { padding: 6px 12px; border-radius: 10px; font-weight: 700; font-size: 13px; }
+.l-shopee { background: #FFE9E3; color: #D73211; } .l-ml { background: #FFF6C7; color: #2D3277; } .l-amz { background: #FFF0D6; color: #8A4B00; } .l-mgl { background: #E3F0FF; color: #0060C7; }
+.celular { position: relative; width: min(330px, 80vw); margin: 0 auto; border-radius: 46px; padding: 10px; background: #111; box-shadow: 0 40px 80px -30px rgba(60,40,10,.6), inset 0 0 0 2px #333; animation: flutua 6s ease-in-out infinite; }
+.celular img { border-radius: 37px; width: 100%; }
+.celular::before { content: ""; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 90px; height: 24px; border-radius: 20px; background: #111; z-index: 2; }
+.flutuante { position: absolute; padding: 10px 14px; border-radius: 16px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; white-space: nowrap; animation: flutua 5s ease-in-out infinite; }
+.f1 { top: 18%; left: -60px; animation-delay: -1s; } .f2 { bottom: 22%; right: -50px; animation-delay: -2.5s; } .f3 { bottom: 6%; left: -40px; animation-delay: -4s; }
+@keyframes flutua { 50% { transform: translateY(-12px); } }
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: 1fr; text-align: center; }
+  .hero .sub { margin: 0 auto; } .ctas, .lojas { justify-content: center; }
+  .f1 { left: -14px; } .f2 { right: -14px; } .f3 { left: -10px; }
+}
+
+/* dor */
+.dor { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 30px; }
+.dor > div { padding: 24px; border-radius: 26px; }
+.dor h3 { margin: 0 0 10px; font-size: 18px; }
+.dor ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.dor li { display: flex; gap: 10px; align-items: flex-start; }
+.dor .antes li::before { content: "✕"; color: var(--coral); font-weight: 800; }
+.dor .depois li::before { content: "✓"; color: var(--verde); font-weight: 800; }
+@media (max-width: 760px) { .dor { grid-template-columns: 1fr; } }
+
+/* passos */
+.passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; counter-reset: p; }
+.passo { padding: 20px; border-radius: 30px; text-align: center; }
+.passo .num { width: 44px; height: 44px; margin: -42px auto 14px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--ouro), var(--coral)); box-shadow: 0 10px 20px -8px rgba(217,142,4,.8); }
+.passo h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; margin: 0 0 8px; }
+.passo p { color: var(--tinta2); margin: 0 0 16px; }
+.passo img { border-radius: 22px; box-shadow: 0 16px 34px -18px rgba(60,40,10,.5); }
+@media (max-width: 860px) { .passos { grid-template-columns: 1fr; gap: 50px; max-width: 420px; margin-left: auto; margin-right: auto; } }
+
+/* recursos */
+.grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 36px; }
+.recurso { padding: 20px; border-radius: 24px; transition: transform .2s; }
+.recurso:hover { transform: translateY(-4px); }
+.recurso .ic { font-size: 30px; width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: radial-gradient(circle at 30% 25%, #fff, rgba(245,184,46,.35)); margin-bottom: 12px; }
+.recurso h3 { margin: 0 0 6px; font-size: 16px; }
+.recurso p { margin: 0; font-size: 14px; color: var(--tinta2); }
+@media (max-width: 900px) { .grade { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .grade { grid-template-columns: 1fr; } }
+
+/* vitrine */
+.vitrine { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.vitrine .imgs { display: flex; gap: 16px; justify-content: center; }
+.vitrine .imgs img { width: 46%; border-radius: 24px; box-shadow: var(--sombra); }
+.vitrine .imgs img:last-child { transform: translateY(40px) rotate(3deg); }
+.vitrine .imgs img:first-child { transform: rotate(-3deg); }
+.checks { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 12px; }
+.checks li { display: flex; gap: 12px; }
+.checks b { display: block; }
+.checks span.ic { flex: 0 0 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; background: rgba(245,184,46,.2); }
+@media (max-width: 860px) { .vitrine { grid-template-columns: 1fr; } .vitrine .imgs { order: 2; padding-bottom: 40px; } }
+
+/* planos */
+.planos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 40px; align-items: stretch; }
+.plano { position: relative; padding: 26px 20px 20px; border-radius: 28px; display: flex; flex-direction: column; }
+.plano h3 { margin: 0; font-size: 18px; }
+.plano .preco { font-family: var(--serif); font-size: 38px; font-weight: 600; margin: 8px 0 2px; letter-spacing: -.02em; }
+.plano .preco small { font-family: var(--sans); font-size: 14px; color: var(--tinta2); font-weight: 600; }
+.plano .desc { font-size: 13px; color: var(--tinta2); min-height: 36px; }
+.plano ul { list-style: none; padding: 0; margin: 14px 0 20px; display: grid; gap: 8px; font-size: 14px; flex: 1; }
+.plano li::before { content: "✓ "; color: var(--verde); font-weight: 800; }
+.plano .btn { width: 100%; }
+.plano.destaque { background: linear-gradient(160deg, rgba(255,250,235,.95), rgba(255,236,200,.8)); border: 2px solid rgba(217,142,4,.55); transform: scale(1.03); }
+.fita { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); padding: 5px 14px; border-radius: 99px; font-size: 12px; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--coral), #D63F45); white-space: nowrap; }
+@media (max-width: 960px) { .planos { grid-template-columns: 1fr 1fr; } .plano.destaque { transform: none; } }
+@media (max-width: 520px) { .planos { grid-template-columns: 1fr; } }
+.garantia { display: flex; gap: 18px; align-items: center; padding: 22px; border-radius: 26px; margin-top: 26px; }
+.garantia .ic { font-size: 40px; }
+.garantia p { margin: 4px 0 0; color: var(--tinta2); }
+
+/* faq */
+.faq { max-width: 760px; margin: 30px auto 0; display: grid; gap: 10px; }
+.faq details { border-radius: 20px; padding: 0 20px; }
+.faq summary { list-style: none; cursor: pointer; padding: 18px 0; font-weight: 700; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 22px; color: var(--ouro2); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 0 0 18px; color: var(--tinta2); }
+
+/* final */
+.final { text-align: center; padding: 50px 26px; border-radius: 36px; background: linear-gradient(140deg, #1f170d, #3a2a12); color: #fff; box-shadow: 0 30px 60px -25px rgba(60,40,10,.7); position: relative; overflow: hidden; }
+.final::before { content: ""; position: absolute; inset: -40%; background: radial-gradient(circle at 30% 30%, rgba(245,184,46,.35), transparent 40%), radial-gradient(circle at 80% 70%, rgba(255,107,94,.25), transparent 40%); animation: gira 18s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.final > * { position: relative; }
+.final h2 { color: #fff; }
+.final p { color: rgba(255,255,255,.8); }
+footer { padding: 40px 0 60px; text-align: center; font-size: 13px; color: var(--tinta2); }
+footer a { text-decoration: none; font-weight: 600; }
+
+/* animação de entrada */
+.aparece { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.aparece.on { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .aparece { opacity: 1; transform: none; } .celular, .flutuante, .final::before { animation: none; } }
+
+/* barra fixa no celular */
+.barra-cta { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 40; display: none; padding: 10px; border-radius: 22px; gap: 8px; transform: translateY(140%); transition: transform .3s; }
+.barra-cta.on { transform: none; }
+.barra-cta .btn { flex: 1; padding: 13px; }
+@media (max-width: 640px) { .barra-cta { display: flex; } }
+</style>
+</head>
+<body>
+<div class="fundo" aria-hidden="true"></div>
+
+<header class="topo">
+  <div class="wrap vidro">
+    <a class="marca" href="#"><img src="../icones/g.svg" alt=""><span>Garimpa <i>e</i> Posta</span></a>
+    <nav>
+      <a class="link" href="#como">Como funciona</a>
+      <a class="link" href="#planos">Planos</a>
+      <a class="link" href="../">Entrar</a>
+      <a class="btn primario" href="../">Começar grátis</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="aparece">
+        <span class="selo vidro">🔎 Garimpo automático a cada 10 minutos</span>
+        <h1>As melhores ofertas do dia, prontas com o <em>seu</em> link de afiliado.</h1>
+        <p class="sub">O robô caça promoções da Shopee, Mercado Livre, Amazon e Magalu, tira a tag de quem divulgou e entrega tudo pronto com a <b>sua</b>. Você só toca em enviar.</p>
+        <div class="ctas">
+          <a class="btn primario" href="../">Começar grátis →</a>
+          <a class="btn claro" href="#como">Ver como funciona</a>
+        </div>
+        <p class="miudo">Grátis para sempre no plano básico · sem cartão de crédito</p>
+        <div class="lojas"><span class="l-shopee">Shopee</span><span class="l-ml">Mercado Livre</span><span class="l-amz">Amazon</span><span class="l-mgl">Magalu</span></div>
+      </div>
+      <div class="aparece" style="position:relative">
+        <div class="celular"><img src="img/hoje.jpg" alt="Tela Hoje do app com as melhores ofertas" width="585" height="1266"></div>
+        <div class="flutuante vidro f1">⭐ Nota 90 · -64%</div>
+        <div class="flutuante vidro f2">✓ Link com a sua tag</div>
+        <div class="flutuante vidro f3">💬 Enviado no WhatsApp</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap centro aparece">
+      <h2>Chega de passar horas caçando oferta</h2>
+      <p class="sub">Quem vive de grupo de ofertas sabe: o difícil não é postar, é achar oferta boa todo dia e trocar link por link.</p>
+    </div>
+    <div class="wrap dor">
+      <div class="vidro antes aparece">
+        <h3>😩 Sem o Garimpa</h3>
+        <ul>
+          <li>Rodar sites e grupos o dia inteiro atrás de promoção</li>
+          <li>Abrir cada link, gerar o seu e copiar tudo à mão</li>
+          <li>Postar oferta que já acabou ou que nem tinha desconto</li>
+          <li>Criar arte no Canva uma por uma</li>
+        </ul>
+      </div>
+      <div class="vidro depois aparece">
+        <h3>😎 Com o Garimpa</h3>
+        <ul>
+          <li>As melhores ofertas chegam sozinhas, com nota de 0 a 100</li>
+          <li>Link já com a sua tag, mensagem pronta</li>
+          <li>WhatsApp em 1 toque e Telegram postando sozinho</li>
+          <li>Story, post e carrossel com a sua marca em segundos</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="como">
+    <div class="wrap centro aparece">
+      <span class="selo vidro">Como funciona</span>
+      <h2 style="margin-top:14px">Da oferta à comissão em 3 passos</h2>
+      <p class="sub">Você cadastra suas tags uma vez. O resto o app faz.</p>
+    </div>
+    <div class="wrap passos">
+      <div class="passo vidro aparece"><div class="num">1</div><h3>O robô garimpa</h3><p>A cada 10 minutos ele visita os maiores sites e canais de ofertas e guarda só página de produto, com nota de 0 a 100.</p><img src="img/hoje.jpg" alt="Ofertas garimpadas" loading="lazy"></div>
+      <div class="passo vidro aparece"><div class="num">2</div><h3>Entra a sua tag</h3><p>O link chega limpo e recebe a <b>sua</b> tag de afiliado. A comissão cai direto na sua conta da loja.</p><img src="img/enviar.jpg" alt="Mensagem pronta com o link do afiliado" loading="lazy"></div>
+      <div class="passo vidro aparece"><div class="num">3</div><h3>Você posta</h3><p>WhatsApp em 1 toque, arte pro Instagram pronta e, no Pro, o Telegram postando sozinho.</p><img src="img/artes.jpg" alt="Arte de story gerada pelo app" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap centro aparece">
+      <h2>Tudo o que um afiliado precisa</h2>
+      <p class="sub">Feito pra quem tem grupo de ofertas no WhatsApp, canal no Telegram ou perfil de achadinhos.</p>
+    </div>
+    <div class="wrap grade">
+      <div class="recurso vidro aparece"><div class="ic">🔎</div><h3>Garimpo automático</h3><p>Ofertas novas a cada 10 min, sem repetidas e só de produto.</p></div>
+      <div class="recurso vidro aparece"><div class="ic">⭐</div><h3>Nota de 0 a 100</h3><p>Desconto real, cupom, se é recente e se vários canais postaram.</p></div>
+      <div class="recurso vidro aparece"><div class="ic">💬</div><h3>WhatsApp em 1 toque</h3><p>Mensagem pronta, editável, com o seu link. É só escolher o grupo.</p></div>
+      <div class="recurso vidro aparece"><div class="ic">🔗</div><h3>Gerar com seu link</h3><p>Viu oferta em outro grupo? Cole e o app troca pelo seu link.</p></div>
+      <div class="recurso vidro aparece"><div class="ic">🎨</div><h3>Artes com sua marca</h3><p>Story, post e carrossel com suas cores, @ e logo. Legenda pronta.</p></div>
+      <div class="recurso vidro aparece"><div class="ic">📣</div><h3>Telegram automático</h3><p>O robô posta no seu canal no ritmo que você escolher. (Pro)</p></div>
+      <div class="recurso vidro aparece"><div class="ic">🔔</div><h3>Avisos no celular</h3><p>Até 4 por dia, só quando entra oferta muito boa.</p></div>
+      <div class="recurso vidro aparece"><div class="ic">📘</div><h3>Aprenda aqui</h3><p>Passo a passo animado: onde achar cada tag, como postar e vender mais.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap vitrine">
+      <div class="imgs aparece"><img src="img/story.jpg" alt="Story gerado pelo app" loading="lazy"><img src="img/tutorial.jpg" alt="Tutorial animado do app" loading="lazy"></div>
+      <div class="aparece">
+        <h2>Simples pra quem está começando. Rápido pra quem já vende.</h2>
+        <p class="sub">Um guia de 3 passos configura tudo no primeiro acesso e o tutorial explica cada função.</p>
+        <ul class="checks">
+          <li><span class="ic">🧡</span><div><b>Shopee em destaque</b>Bloco próprio e prioridade no garimpo.</div></li>
+          <li><span class="ic">🎯</span><div><b>Seus nichos, suas lojas</b>Todos os nichos ou só os do seu público.</div></li>
+          <li><span class="ic">📤</span><div><b>Histórico de envios</b>Veja o que postou na semana e mande de novo.</div></li>
+          <li><span class="ic">📱</span><div><b>Funciona no celular</b>Instale na tela de início, sem loja de apps.</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="planos">
+    <div class="wrap centro aparece">
+      <span class="selo vidro">Planos</span>
+      <h2 style="margin-top:14px">Comece grátis. Suba quando quiser.</h2>
+      <p class="sub">A liberação é automática pelo e-mail da compra. Uma única venda já paga o mês.</p>
+    </div>
+    <div class="wrap planos">
+      <div class="plano vidro aparece">
+        <h3>Grátis</h3><div class="preco">R$ 0</div><p class="desc">Pra testar e começar hoje.</p>
+        <ul><li>15 ofertas por dia</li><li>2 nichos</li><li>WhatsApp em 1 toque</li><li>2 modelos de arte</li><li>Avisos no celular</li></ul>
+        <a class="btn claro" href="../">Criar conta grátis</a>
+      </div>
+      <div class="plano vidro aparece">
+        <h3>Básico</h3><div class="preco">R$ 27<small>/mês</small></div><p class="desc">Pra quem posta todo dia.</p>
+        <ul><li>Ofertas ilimitadas</li><li>Todos os nichos</li><li>Todos os modelos de arte</li><li>Carrossel</li><li>Sem marca d'água</li></ul>
+        <a class="btn claro" href="https://pay.kiwify.com.br/HfQMHTl">Quero o Básico</a>
+      </div>
+      <div class="plano vidro destaque aparece">
+        <span class="fita">Mais escolhido</span>
+        <h3>Pro</h3><div class="preco">R$ 47<small>/mês</small></div><p class="desc">Seu canal no piloto automático.</p>
+        <ul><li>Tudo do Básico</li><li>Telegram automático</li><li>Ritmo de posts que você escolher</li><li>Avisos no celular</li></ul>
+        <a class="btn primario" href="https://pay.kiwify.com.br/QAdou77">Quero o Pro</a>
+      </div>
+      <div class="plano vidro aparece">
+        <h3>Vitalício</h3><div class="preco">R$ 397<small> uma vez</small></div><p class="desc">Pague uma vez, use pra sempre.</p>
+        <ul><li>Tudo do Pro</li><li>Sem mensalidade</li><li>Todas as novidades incluídas</li></ul>
+        <a class="btn claro" href="https://pay.kiwify.com.br/SG3DbPa">Quero o Vitalício</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="garantia vidro aparece"><div class="ic">🛡️</div><div><b>7 dias de garantia</b><p>Assinou e não curtiu? Peça o reembolso em até 7 dias pela Kiwify e devolvemos 100% do valor.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap centro aparece"><h2>Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details class="vidro aparece"><summary>Preciso ser afiliado das lojas?</summary><p>Sim. O app usa a <b>sua</b> tag de afiliado da Shopee, Mercado Livre, Amazon ou Magalu (pode ser só uma). Os cadastros são grátis e o app explica passo a passo onde achar cada tag.</p></details>
+      <details class="vidro aparece"><summary>A comissão vai pra mim mesmo?</summary><p>Vai. O link sai com a sua tag e a comissão cai direto na sua conta da loja. O Garimpa e Posta não fica com nada das suas vendas.</p></details>
+      <details class="vidro aparece"><summary>De onde vêm as ofertas?</summary><p>O robô visita grandes sites de promoção e canais públicos de ofertas a cada 10 minutos, junta as repetidas, descarta o que não é página de produto e dá uma nota de 0 a 100.</p></details>
+      <details class="vidro aparece"><summary>Funciona no iPhone e no Android?</summary><p>Sim, direto no navegador. Dá pra instalar na tela de início como um app, sem baixar nada da loja.</p></details>
+      <details class="vidro aparece"><summary>O app envia sozinho no WhatsApp?</summary><p>No WhatsApp você toca em enviar e escolhe o grupo (é o jeito seguro, sem risco de bloqueio). No Telegram, o plano Pro posta sozinho no seu canal.</p></details>
+      <details class="vidro aparece"><summary>Como cancelo a assinatura?</summary><p>Quando quiser, pela própria Kiwify, sem multa. O plano continua até o fim do período pago.</p></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="final aparece">
+        <h2>Sua próxima comissão está a um toque.</h2>
+        <p>Crie a conta grátis em 1 minuto e veja as ofertas de hoje.</p>
+        <div class="ctas" style="justify-content:center"><a class="btn primario" href="../">Começar grátis →</a><a class="btn claro" href="#planos">Ver planos</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="https://wa.me/5521997935936?text=Oi!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Garimpa%20e%20Posta." target="_blank">💬 Dúvidas? Fale no WhatsApp</a> · <a href="https://wa.me/5521997935936?text=Oi!%20Quero%20ser%20afiliado%20do%20Garimpa%20e%20Posta." target="_blank">🤝 Quero ser afiliado</a></p>
+    <p>© 2026 Garimpa e Posta. As marcas Shopee, Mercado Livre, Amazon e Magalu pertencem aos seus donos; o app não tem vínculo com elas.</p>
+  </div>
+</footer>
+
+<div class="barra-cta vidro" id="barra"><a class="btn claro" href="#planos">Planos</a><a class="btn primario" href="../">Começar grátis</a></div>
+
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll(".aparece").forEach((el, i) => { el.style.transitionDelay = `${(i % 4) * 70}ms`; io.observe(el); });
+  const barra = document.getElementById("barra");
+  addEventListener("scroll", () => barra.classList.toggle("on", scrollY > 500 && innerHeight + scrollY < document.body.scrollHeight - 300), { passive: true });
+</script>
+</body>
+</html>
