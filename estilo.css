@@ -354,3 +354,122 @@ html, body { overflow-x: hidden; }
 .faixa-avisos a { font-weight: 700; font-size: 13px; text-decoration: none; background: var(--tinta); color: #fff; padding: 7px 12px; border-radius: 99px; }
 .faixa-avisos button { border: 0; background: none; color: var(--tinta2); cursor: pointer; font-size: 14px; }
 .conheca { display: block; margin-top: 14px; font-size: 13px; font-weight: 700; text-decoration: none; color: var(--ouro3); text-align: center; }
+
+/* ===== computador / tela grande ===== */
+@media (max-width: 1023px) { .so-desktop { display: none !important; } }
+.topo-dir { display: flex; align-items: center; gap: 10px; }
+@media (min-width: 1024px) {
+  .topo { max-width: 1240px; margin: 12px auto 0; width: calc(100% - 48px); padding: 12px 18px; }
+  .oi { font-size: 14px; font-weight: 600; color: var(--tinta2); }
+  .ajuda-topo { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--vidro-borda); background: rgba(255,255,255,.7); font-size: 17px; cursor: pointer; display: inline-grid; place-items: center; }
+  #tela { max-width: 1240px; padding: 22px 24px 130px; }
+
+  /* Hoje: filtros fixos à esquerda, ofertas em grade à direita */
+  .tela-hoje { display: grid; grid-template-columns: 300px 1fr; column-gap: 28px; align-items: start; }
+  .tela-hoje > * { grid-column: 2; }
+  .tela-hoje > .cabecalho { grid-column: 1; grid-row: 1 / 99; position: sticky; top: 92px; max-height: calc(100vh - 210px); overflow: auto;
+    padding: 18px; border-radius: var(--raio); background: var(--vidro); border: 1px solid var(--vidro-borda); box-shadow: var(--sombra);
+    -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%); scrollbar-width: thin; }
+  .tela-hoje > .cabecalho h2 { font-size: 30px; margin-top: 0; }
+  .tela-hoje .resumo { flex-wrap: wrap; box-shadow: none; background: rgba(255,255,255,.5); }
+  .tela-hoje .linha-busca .busca { box-shadow: none; background: rgba(255,255,255,.7); }
+  .tela-hoje #mais-filtros { display: none; }
+  .tela-hoje #filtros { flex-wrap: wrap; overflow: visible; }
+  .lado-titulo { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta2); margin: 14px 0 6px; }
+  .lado-filtros .chip { padding: 6px 10px; font-size: 12.5px; }
+  .lado-filtros .seg button { font-size: 12px; padding: 7px 4px; }
+  .tela-hoje .lista { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .tela-hoje .oferta { grid-template-columns: 1fr; gap: 10px; transition: transform .2s, box-shadow .2s; }
+  .tela-hoje .oferta:hover { transform: translateY(-3px); box-shadow: 0 22px 40px -22px rgba(60,40,10,.45); }
+  .tela-hoje .foto { aspect-ratio: 4 / 3; }
+  .tela-hoje .info h3 { font-size: 15px; min-height: 2.6em; }
+  .tela-hoje .bloco-topo h3 { font-size: 26px; }
+  .tela-hoje .ver-mais { max-width: 360px; margin-left: auto; margin-right: auto; display: block; }
+
+  /* janelas: centralizadas em vez de subir do rodapé */
+  .janela-fundo { align-items: center; }
+  .janela-fundo.on { background: rgba(23,18,12,.28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .janela { max-width: 540px; border-radius: 28px; padding: 18px 24px 24px; transform: scale(.95); opacity: 0; transition: transform .22s, opacity .22s; }
+  .janela-fundo.on .janela { transform: none; opacity: 1; }
+  .janela .puxador { display: none; }
+}
+@media (min-width: 1360px) { .tela-hoje .lista { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1024px) {
+  .tela-hoje .resumo { display: grid; gap: 10px; }
+  .tela-hoje .resumo .ajuda { position: absolute; top: 10px; right: 10px; }
+  .tela-hoje .resumo { position: relative; }
+  .tela-hoje .meta { flex-wrap: nowrap; white-space: nowrap; }
+  .tela-hoje .meta .quando { overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* ===== computador: lateral organizada e demais telas ===== */
+@media (min-width: 1024px) {
+  /* lateral do Hoje: tudo em grade, botões do mesmo tamanho e centralizados */
+  .tela-hoje > .cabecalho { text-align: left; }
+  .tela-hoje > .cabecalho h2 { text-align: center; }
+  .tela-hoje #filtros { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 0; }
+  .tela-hoje #filtros .chip { justify-content: center; text-align: center; width: 100%; padding: 9px 6px; font-size: 13px; white-space: nowrap; }
+  .lado-titulo { text-align: left; margin: 18px 0 8px; }
+  .grade-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grade-botoes.g4 { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .gb { height: 38px; padding: 0 6px; border-radius: 12px; border: 1px solid rgba(23,18,12,.1); background: rgba(255,255,255,.7); font: 600 12.5px var(--sans);
+    color: var(--tinta2); cursor: pointer; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: .15s; }
+  .gb:hover { border-color: rgba(217,142,4,.45); color: var(--tinta); }
+  .gb.on { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+  .gb.inteiro { grid-column: 1 / -1; }
+  .linha-chave { margin-top: 16px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.55); font-size: 13px; }
+  .tela-hoje .filtros-ativos { justify-content: center; }
+  .tela-hoje .linha-busca { margin-top: 12px; }
+
+  /* Gerar: duas colunas */
+  .tela-gerar { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; align-items: start; }
+  .tela-gerar > .cabecalho { grid-column: 1 / -1; }
+  .tela-gerar > #f-gerar { grid-column: 1; margin-top: 0; }
+  .tela-gerar > #resultado { grid-column: 2; grid-row: 2 / span 2; position: sticky; top: 92px; }
+  .tela-gerar > #resultado > .bloco { margin-top: 0; }
+  .tela-gerar > section.bloco { grid-column: 1; }
+  .resultado-vazio { display: grid; place-items: center; text-align: center; min-height: 320px; align-content: center; gap: 6px; }
+  .resultado-vazio span { font-size: 40px; }
+
+  /* Artes: controles à esquerda, prévia grande fixa à direita */
+  .tela-artes { display: grid; grid-template-columns: 420px 1fr; column-gap: 28px; align-items: start; }
+  .tela-artes > * { grid-column: 1; }
+  .tela-artes > .cabecalho { grid-column: 1 / -1; }
+  .tela-artes > #previa, .tela-artes > .vazio { grid-column: 2; grid-row: 2 / span 8; position: sticky; top: 92px; margin-top: 0; }
+  .tela-artes #previa { max-height: calc(100vh - 220px); overflow: auto; padding: 16px; border-radius: var(--raio); background: rgba(255,255,255,.45); border: 1px solid var(--vidro-borda); }
+  .tela-artes #previa canvas { max-height: calc(100vh - 260px); width: auto; margin: 0 auto; display: block; }
+  .tela-artes .acoes.fixas { position: static; }
+
+  /* Enviadas: números em linha e envios em grade */
+  .tela-enviadas .cartoes-num { grid-template-columns: repeat(2, minmax(0, 320px)); }
+  .tela-enviadas .lista-envios { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+  .tela-enviadas .envio { border-bottom: 1px solid rgba(23,18,12,.06) !important; }
+
+  /* Perfil: atalhos à esquerda, seções à direita */
+  .tela-perfil { display: grid; grid-template-columns: 340px 1fr; column-gap: 28px; align-items: start; }
+  .tela-perfil > .perfil-lado { grid-column: 1; grid-row: 1; }
+  .tela-perfil > .perfil-botoes { grid-column: 1; grid-row: 2; margin-top: 0; display: grid; gap: 8px; }
+  .tela-perfil > .perfil-secoes { grid-column: 2; grid-row: 1 / span 3; padding-top: 58px; }
+  .tela-perfil > .perfil-lado, .tela-perfil > .perfil-botoes { position: sticky; top: 92px; }
+  .tela-perfil > .perfil-botoes { top: auto; position: static; }
+
+  /* Aprenda, Admin e Planos */
+  .aprenda-grade { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .tela-aprenda > details.secao { max-width: 900px; margin-left: auto; margin-right: auto; }
+  .tela-admin .cartoes-num { grid-template-columns: repeat(4, 1fr); }
+  .admin-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .admin-grade .bloco { margin: 0; }
+  .tela-planos .planos { grid-template-columns: repeat(4, 1fr); }
+  .tela-planos .cabecalho, .tela-planos > .dica { text-align: center; }
+
+  /* Login: tela dividida */
+  .entrar { grid-template-columns: 1.1fr 420px; gap: 60px; max-width: 1160px; margin: 0 auto; align-items: center; }
+  .entrar-lado h2 { font-size: 52px; line-height: 1.05; letter-spacing: -.02em; margin: 14px 0; }
+  .entrar-lado h2 em { font-style: normal; background: linear-gradient(120deg, var(--ouro2), var(--coral)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .entrar-lado .sub { font-size: 18px; max-width: 520px; }
+  .selo-entrar { display: inline-block; padding: 7px 14px; border-radius: 99px; background: rgba(255,255,255,.7); font-weight: 700; font-size: 13px; color: var(--ouro3); }
+  .entrar-print { width: 240px; margin-top: 24px; border-radius: 30px; border: 8px solid #111; box-shadow: 0 40px 70px -30px rgba(60,40,10,.6); transform: rotate(-3deg); }
+
+  /* títulos das telas centralizados e respirando */
+  .tela-gerar > .cabecalho, .tela-artes > .cabecalho, .tela-enviadas > .cabecalho, .tela-aprenda > .cabecalho, .tela-planos > .cabecalho { margin-bottom: 8px; }
+}
