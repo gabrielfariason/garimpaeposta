@@ -106,7 +106,7 @@ ${y}`}var I=class extends Error{constructor({message:e,code:r,cause:s,name:a}){v
       <div class="cores"><label>Cor principal<input type="color" id="g-cor1" value="${E(r.cor1||"#D98E04")}"></label><label>Destaque<input type="color" id="g-cor2" value="${E(r.cor2||"#FF6B5E")}"></label></div>
       <button class="btn primario largo" id="seguir">Come\xE7ar a garimpar \u{1F680}</button>`,v("#app").innerHTML=`<main class="guia"><div class="vidro bloco">${a}${o}${n}</div></main>`;let i=()=>{Ie(`guia_ok_${e.id}`,!0),v("#app").innerHTML="",location.hash="#hoje",Rs(),Dt(`tour_ok_${e.id}`,!1)||(Ie(`tour_ok_${e.id}`,!0),setTimeout(()=>Cs("comeco"),600))};v("#pular").onclick=i;let l=()=>{let c=v("#g-ml").value.trim(),u=c.match(/matt_word=([^&\s]+)/)?.[1],d=c.match(/matt_tool=(\d+)/)?.[1];return u&&d&&(c=`${u}:${d}`),{id_shopee:v("#g-shopee").value.replace(/\D/g,"")||null,tag_mercadolivre:c||null,tag_amazon:v("#g-amz").value.trim()||null,tag_magalu:pr(v("#g-mgl").value)||null}};t===1?(v("#testar").onclick=()=>{let c=l(),u={shopee_id:c.id_shopee,mercadolivre_tag:c.tag_mercadolivre,amazon_tag:c.tag_amazon,magalu:c.tag_magalu};v("#teste").innerHTML=jn(u)},v("#seguir").onclick=async()=>{await he(l(),"")&&Tr(2)}):t===2?v("#seguir").onclick=async()=>{let c=[...document.querySelectorAll("input[name=n]:checked")].map(u=>u.value);if(c.length>s)return R(`No Gr\xE1tis s\xE3o at\xE9 ${s} nichos.`,"erro");await he({nichos:c},"")&&Tr(3)}:v("#seguir").onclick=async()=>{let c={...r,nome:v("#g-nome").value,arroba:v("#g-arroba").value,cor1:v("#g-cor1").value,cor2:v("#g-cor2").value};await he({marca:c},"Tudo pronto!")&&i()}}function Pn(t,e=[]){let r=!e?.length;return`<div class="chips quebra nichos-grupo" data-grupo="${t}">
     <label class="chip-check chip-todos"><input type="checkbox" data-todos ${r?"checked":""}><span>\u{1F30E} Todos os nichos</span></label>
-    ${Ce.filter(s=>s.id!=="outros").map(s=>`<label class="chip-check"><input type="checkbox" name="${t}" value="${s.id}" ${e?.includes(s.id)?"checked":""}><span>${E(s.nome)}</span></label>`).join("")}
+    ${Ce.map(s=>`<label class="chip-check"><input type="checkbox" name="${t}" value="${s.id}" ${e?.includes(s.id)?"checked":""}><span>${E(s.nome)}</span></label>`).join("")}
   </div>`}document.addEventListener("change",t=>{let e=t.target.closest?.(".nichos-grupo");if(!e)return;let r=e.querySelector("[data-todos]"),s=[...e.querySelectorAll("input:not([data-todos])")];t.target===r?r.checked?s.forEach(a=>a.checked=!1):s.some(a=>a.checked)||(r.checked=!0):r.checked=!s.some(a=>a.checked)});function jn(t){return Object.entries(ml).map(([e,r])=>{let s=ms(r,t);return`<div class="teste-linha ${s.convertido?"ok":"falta"}"><b>${s.convertido?"\u2713":"\u2014"} ${V[e]}</b><span>${s.convertido?E(s.urlAfiliado):"sem tag (essa loja sai sem comiss\xE3o)"}</span></div>`}).join("")}var In=[{id:"nota",nome:"\u2B50 Melhores"},{id:"recentes",nome:"\u{1F550} Mais novas"},{id:"desconto",nome:"\u{1F525} Maior desconto"}],Ln=[0,50,100,200],kl={top:5,shopee:6,mercadolivre:4,amazon:4,magalu:4};function Nn(){let t=m.extra;return t.lojas.length+(t.preco?1:0)+(t.naoEnviadas?1:0)+(m.nicho?1:0)}function El(){return m.filtro==="nota"&&!m.extra.cupom&&!m.busca&&!Nn()}async function Y(){let t=v("#tela"),e=Nn(),r=m.extra,s=[m.nicho&&(Ce.find(i=>i.id===m.nicho)?.nome||m.nicho),...r.lojas.map(i=>V[i]),r.preco&&`at\xE9 R$${r.preco}`,r.naoEnviadas&&"n\xE3o enviadas"].filter(Boolean);t.innerHTML=`
     ${On()?'<a href="#perfil" class="alerta vidro">\u26A0\uFE0F Sem tags de afiliado, os links saem <b>sem a sua comiss\xE3o</b>. Toque aqui pra cadastrar.</a>':""}
     <div id="faixa-avisos"></div>
@@ -139,7 +139,7 @@ ${y}`}var I=class extends Error{constructor({message:e,code:r,cause:s,name:a}){v
     <p class="dica">Lojas</p>
     <div class="chips quebra" id="mf-lojas">${r.map(a=>`<button class="chip" data-v="${a}">${V[a]}</button>`).join("")}</div>
     <p class="dica">Nicho ${B("Por padr\xE3o aparecem os nichos que voc\xEA escolheu no Perfil, mais os produtos sem nicho (Outros).")}</p>
-    <div class="chips quebra" id="mf-nicho"><button class="chip" data-v="">${e.length?"Meus nichos":"Todos"}</button>${Ce.map(a=>`<button class="chip" data-v="${a.id}">${E(a.nome)}</button>`).join("")}</div>
+    <div class="chips quebra" id="mf-nicho"><button class="chip" data-v="">${e.length?"\u2B50 Meus nichos":"\u{1F30E} Todos os nichos"}</button>${Ce.map(a=>`<button class="chip" data-v="${a.id}">${E(a.nome)}</button>`).join("")}</div>
     <p class="dica">Pre\xE7o</p>
     <div class="seg" id="mf-preco">${Ln.map(a=>`<button data-v="${a}">${a?`at\xE9 R$${a}`:"Qualquer"}</button>`).join("")}</div>
     <label class="chave"><input type="checkbox" id="mf-cupom"><span>S\xF3 com cupom</span></label>
@@ -179,7 +179,7 @@ ${y}`}var I=class extends Error{constructor({message:e,code:r,cause:s,name:a}){v
       <p class="dica">Exemplos (toque pra testar):</p>
       <div class="chips quebra">
         <button type="button" class="chip leve" data-ex="link">S\xF3 o link</button>
-        <button type="button" class="chip leve" data-ex="msg">Mensagem de outro grupo</button>
+        <button type="button" class="chip leve" data-ex="msg">Mensagem de grupo</button>
       </div>
       <button class="btn primario largo">Gerar mensagem</button>
       <div id="etapas" class="etapas" hidden></div>
