@@ -98,11 +98,11 @@ ${y}`}var j=class extends Error{constructor({message:e,code:r,cause:s,name:n}){v
     <section class="cabecalho">
       <h2 class="serif">Achados de hoje</h2>
       <div id="resumo" class="resumo vidro"><div class="carregando mini"></div></div>
-      <div class="busca vidro"><svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"/></svg><input id="busca" placeholder="Buscar produto (ex.: air fryer)" value="${E(g.busca)}"></div>
+      <div class="linha-busca"><div class="busca vidro"><svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"/></svg><input id="busca" placeholder="Buscar produto" value="${E(g.busca)}"></div>
+        <button class="btn-filtros vidro ${e?"on":""}" id="mais-filtros" aria-label="Mais filtros"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>${e?`<b>${e}</b>`:""}<span>Filtros</span></button></div>
       <div class="chips" id="filtros">
         ${$a.map(i=>`<button class="chip ${g.filtro===i.id?"on":""}" data-f="${i.id}">${i.nome}</button>`).join("")}
         <button class="chip ${r.cupom?"on":""}" data-cupom>\u{1F3F7}\uFE0F Com cupom</button>
-        <button class="chip mais ${e?"on":""}" id="mais-filtros">\u2699\uFE0F Mais filtros${e?` (${e})`:""}</button>
       </div>
       ${s.length?`<div class="filtros-ativos">Filtrando: <b>${E(s.join(" \xB7 "))}</b> <button id="limpar">\u2715 limpar</button></div>`:""}
     </section>
