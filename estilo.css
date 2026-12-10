@@ -909,3 +909,18 @@ a { color: var(--ouro3); }
 }
 
 @media (max-width: 1023px) { .tela-hoje .resumo .ajuda { display: none; } }
+
+/* v6.1 — logo original de volta + seleção em laranja */
+:root { --sel: linear-gradient(135deg, #FFB938, #FF7A45); --sel-sombra: 0 6px 18px -6px rgba(255, 122, 69, .55); }
+.marca img, .lado-marca img { width: 30px; height: 30px; flex: none; }
+.marca span, .lado-marca span { font: 600 18px var(--serif); letter-spacing: -.015em; color: var(--tinta); }
+.marca i, .lado-marca i { font-style: normal; color: var(--coral); }
+.abas > a.ativa .pilula { background: var(--sel); color: #fff; box-shadow: var(--sel-sombra); }
+.chip.on, .btn.on, .gb.on { background: var(--sel) !important; color: #fff !important; border-color: transparent !important; box-shadow: var(--sel-sombra); }
+@media (min-width: 1024px) {
+  .abas > a.ativa { background: #fff !important; color: var(--tinta); }
+  .abas > a.ativa .pilula { background: var(--sel) !important; color: #fff !important; width: 32px; height: 32px; border-radius: 50%; }
+  .abas > a:not(.mais) .pilula { width: 32px; height: 32px; }
+}
+@media (max-width: 380px) { .marca span { font-size: 16px; } }
+@media (max-width: 1023px) { .abas > a.mais.ativa .pilula { background: var(--grad); background-size: 200% 100%; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #FF9A45, 0 8px 28px var(--brilho); } }
