@@ -1060,4 +1060,9 @@ a, button, .chip, .btn { touch-action: manipulation; }
 }
 ::view-transition-group(*) { animation-duration: .38s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
-@media (min-width: 1024px) { #tela.tela-hoje > .cabecalho { view-transition-name: filtros-hoje; } }
+
+/* v6.8 — transição premium (FLIP) */
+.cabecalho.fantasma { overflow: hidden !important; box-shadow: 0 12px 40px rgba(30, 40, 80, .12) !important; }
+.cabecalho.fantasma .painel-filtros, .cabecalho.fantasma > * { pointer-events: none; }
+#lista .oferta, #lista .bloco-topo { will-change: auto; }
+#tela.palco-fantasma { position: fixed !important; inset: 0 !important; margin: 0 !important; padding: 0 !important; width: 0 !important; height: 0 !important; overflow: visible !important; pointer-events: none !important; z-index: 40; }
