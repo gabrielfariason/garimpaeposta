@@ -996,3 +996,29 @@ a, button, .chip, .btn { touch-action: manipulation; }
 @media (min-width: 1024px) and (max-width: 1599px) {
   .tela-hoje .lado-filtros { flex-basis: 100%; padding: 0 2px 2px !important; }
 }
+/* v6.6 — barra de filtros do PC: uma linha, centralizada */
+@media (min-width: 1024px) {
+  #tela.tela-hoje > .cabecalho { width: fit-content; max-width: 100%; margin: 4px auto 22px !important; flex-wrap: wrap; justify-content: center; border-radius: 99px !important; padding: 7px !important; gap: 6px !important; }
+  #tela.tela-hoje #filtros [data-cupom] { display: none !important; }
+  #tela.tela-hoje #filtros .chip { height: 34px; }
+  .tela-hoje .lado-filtros { flex-basis: auto !important; padding: 0 !important; gap: 6px !important; flex-wrap: nowrap !important; }
+  .tela-hoje .lado-filtros::before { display: block !important; content: ""; width: 1px; height: 24px; background: #E3E6EF; margin: 0 4px 0 2px; }
+  .tela-hoje .lado-filtros .gb { height: 40px; }
+  .tela-hoje .limpar-lado { width: 40px !important; padding: 0 !important; justify-content: center; background: #FFE9E3 !important; border-color: transparent !important; color: #D73211 !important; }
+  #tela.tela-hoje > .cabecalho .filtros-ativos { display: none !important; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  #tela.tela-hoje > .cabecalho { border-radius: 30px !important; }
+  .tela-hoje .lado-filtros { flex-wrap: wrap !important; justify-content: center; }
+  .tela-hoje .lado-filtros::before { display: none !important; }
+}
+@media (min-width: 1024px) {
+  .tela-hoje .sel-preco select { field-sizing: content; }
+}
+@media (min-width: 1024px) and (max-width: 1399px) {
+  #tela.tela-hoje #filtros .chip { padding: 0 10px !important; font-size: 13px !important; }
+  .tela-hoje .lado-filtros .gb { padding: 0 11px !important; font-size: 13px !important; gap: 5px; }
+  .tela-hoje .sel-preco select { font-size: 13px !important; }
+  #tela.tela-hoje > .cabecalho { gap: 4px !important; }
+  .tela-hoje .lado-filtros { gap: 5px !important; }
+}
