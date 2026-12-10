@@ -933,3 +933,8 @@ a { color: var(--ouro3); }
   .topo.ilha .avatar { width: 36px; height: 36px; font-size: 14px; }
   .topo.ilha .chip-plano { padding: 6px 10px; font-size: 12px; }
 }
+/* v6.3 — login, senha e guia com o fundo novo */
+@media (min-width: 1024px) { #app:has(> .entrar) > .fundo-topo, #app:has(> .entrar) > .fundo-pontos, #app:has(> .guia) > .fundo-topo, #app:has(> .guia) > .fundo-pontos { left: 0; } }
+.cartao-entrar, .guia > .vidro { background: rgba(255, 255, 255, .86); box-shadow: 0 20px 60px rgba(40, 50, 90, .12), inset 0 0 0 1px rgba(255, 255, 255, .9); border: 0; }
+.cartao-entrar .gt, .entrar-lado .gt { font-style: normal; }
+.selo-entrar { background: rgba(255, 255, 255, .72) !important; color: var(--tinta2) !important; }
