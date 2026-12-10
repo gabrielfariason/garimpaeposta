@@ -1,5 +1,5 @@
 // Service worker simples: guarda a casca do app para abrir rápido (os dados vêm sempre da rede)
-const CACHE = "garimpa-v10";
+const CACHE = "garimpa-v11";
 const CASCA = ["./", "index.html", "app.js", "estilo.css", "icones/g.svg", "icones/icone-192.png"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CASCA)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));

@@ -938,3 +938,25 @@ a { color: var(--ouro3); }
 .cartao-entrar, .guia > .vidro { background: rgba(255, 255, 255, .86); box-shadow: 0 20px 60px rgba(40, 50, 90, .12), inset 0 0 0 1px rgba(255, 255, 255, .9); border: 0; }
 .cartao-entrar .gt, .entrar-lado .gt { font-style: normal; }
 .selo-entrar { background: rgba(255, 255, 255, .72) !important; color: var(--tinta2) !important; }
+/* v6.4 — fluidez e ajustes */
+/* aurora sem filtro pesado e sem animação (bem mais leve no celular) */
+.fundo-topo { filter: none !important; opacity: 1;
+  background: radial-gradient(45% 55% at 8% 0%, rgba(173, 200, 255, .75), transparent 70%),
+              radial-gradient(45% 55% at 55% -5%, rgba(210, 196, 255, .7), transparent 70%),
+              radial-gradient(40% 50% at 100% 25%, rgba(196, 216, 255, .65), transparent 70%),
+              radial-gradient(40% 40% at 20% 55%, rgba(234, 226, 255, .6), transparent 70%); }
+.fundo-topo i { display: none; }
+.barra-brilho::before { animation: none !important; }
+.btn.primario, .resumo::after, .chip-plano.pro, .chip-plano.vitalicio { animation: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+a, button, .chip, .btn { touch-action: manipulation; }
+.janela { overscroll-behavior: contain; will-change: transform; }
+.puxador { width: 44px; height: 5px; margin: 2px auto 12px; position: relative; }
+.puxador::after { content: ""; position: absolute; inset: -14px -60px; }
+.janela-fundo.on { background: rgba(20, 22, 31, .35); }
+.janela { background: rgba(255, 255, 255, .96); }
+@media (max-width: 1023px) { .tela-perfil > .perfil-cartao { margin-top: 18px; } }
+.tela-perfil > .perfil-cartao { margin-bottom: 16px !important; }
+.perfil-lado { display: grid; gap: 12px; }
+.perfil-lado > .perfil-cartao { margin: 0 !important; }
+@media (max-width: 1023px) { .tela-perfil > .perfil-lado { margin-top: 14px; } }
