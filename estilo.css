@@ -924,3 +924,12 @@ a { color: var(--ouro3); }
 }
 @media (max-width: 380px) { .marca span { font-size: 16px; } }
 @media (max-width: 1023px) { .abas > a.mais.ativa .pilula { background: var(--grad); background-size: 200% 100%; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #FF9A45, 0 8px 28px var(--brilho); } }
+/* v6.2 — topo do celular mais sutil */
+@media (max-width: 1023px) {
+  .topo.ilha { min-height: 50px; padding: 6px 6px 6px 12px; }
+  .topo.ilha .marca { gap: 7px; }
+  .topo.ilha .marca img { width: 24px; height: 24px; }
+  .topo.ilha .marca span { font-size: 15px; font-weight: 500; letter-spacing: -.01em; }
+  .topo.ilha .avatar { width: 36px; height: 36px; font-size: 14px; }
+  .topo.ilha .chip-plano { padding: 6px 10px; font-size: 12px; }
+}
