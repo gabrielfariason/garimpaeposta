@@ -1022,3 +1022,42 @@ a, button, .chip, .btn { touch-action: manipulation; }
   #tela.tela-hoje > .cabecalho { gap: 4px !important; }
   .tela-hoje .lado-filtros { gap: 5px !important; }
 }
+
+/* v6.7 — PC: painel de filtros de ponta a ponta que vira barra no topo ao rolar */
+@media (min-width: 1024px) {
+  #tela.tela-hoje:not(.modo-painel) .painel-filtros { display: none !important; }
+  #tela.tela-hoje.modo-painel { display: grid !important; grid-template-columns: 250px minmax(0, 1fr); column-gap: 24px; align-items: start; }
+  #tela.tela-hoje.modo-painel > * { grid-column: 2; }
+  #tela.tela-hoje.modo-painel > .ola { grid-column: 1 / -1 !important; }
+  #tela.tela-hoje.modo-painel > .cabecalho { grid-column: 1 !important; grid-row: 2 / span 99 !important; width: auto !important; margin: 0 !important; display: block !important;
+    position: sticky !important; top: 16px !important; height: calc(100vh - 32px); max-height: none !important; overflow: auto !important; scrollbar-width: none;
+    border-radius: 28px !important; padding: 20px 14px 16px !important; box-shadow: 0 12px 40px rgba(30, 40, 80, .12) !important; }
+  #tela.tela-hoje.modo-painel > .cabecalho > :not(.painel-filtros) { display: none !important; }
+  .painel-filtros { display: flex; flex-direction: column; min-height: 100%; }
+  .painel-filtros h3 { font: 600 17px var(--serif); letter-spacing: -.01em; margin: 2px 8px 2px; }
+  .pf-t { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #9AA0B4; margin: 16px 10px 6px; }
+  .pf-r { display: flex; align-items: center; gap: 10px; width: 100%; height: 40px; padding: 0 12px; border: 0; border-radius: 99px; background: none; font: 500 14px var(--sans); color: #4A4F63; cursor: pointer; text-align: left; transition: background .15s; }
+  .pf-r:hover { background: rgba(255, 255, 255, .7); }
+  .pf-r.on { background: #fff; color: var(--tinta); box-shadow: 0 6px 18px rgba(40, 50, 90, .08); }
+  .pf-ic { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; background: #F1F2F7; flex: none; }
+  .pf-r.on .pf-ic { background: var(--sel); }
+  .pf-ck { width: 18px; height: 18px; border-radius: 6px; border: 1.8px solid #C5CAD8; margin-left: auto; position: relative; flex: none; }
+  .pf-ck.on { background: var(--sel); border-color: transparent; }
+  .pf-ck.on::after { content: "✓"; color: #fff; font-size: 11px; font-weight: 700; position: absolute; inset: 0; display: grid; place-items: center; }
+  .pf-dd { display: flex; align-items: center; justify-content: space-between; width: calc(100% - 4px); margin: 0 2px; height: 42px; padding: 0 14px; border: 0; border-radius: 99px; background: #F1F2F7; font: 500 14px var(--sans); color: #3A3F52; cursor: pointer; }
+  .pf-dd i { font-style: normal; font-size: 10px; opacity: .5; }
+  .pf-pc { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 2px; }
+  .pf-pc button { height: 38px; border-radius: 99px; border: 1px solid #E3E6EF; background: #fff; font: 500 13px var(--sans); color: #3A3F52; cursor: pointer; }
+  .pf-pc button.on { background: var(--sel); color: #fff; border-color: transparent; box-shadow: var(--sel-sombra); }
+  .pf-tg { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 40px; padding: 0 12px; border: 0; background: none; font: 500 14px var(--sans); color: #4A4F63; cursor: pointer; }
+  .pf-tg b { width: 38px; height: 22px; border-radius: 99px; background: #E3E6EF; position: relative; transition: background .2s; flex: none; }
+  .pf-tg b::after { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); transition: left .2s; }
+  .pf-tg b.on { background: var(--sel); } .pf-tg b.on::after { left: 19px; }
+  .pf-lp { margin-top: auto; height: 40px; border-radius: 99px; border: 1px dashed #DADDE7; background: none; font: 600 13px var(--sans); color: #D73211; cursor: pointer; }
+  .pf-lp:disabled { color: #B4B8C7; cursor: default; }
+
+  @supports (height: 100dvh) { #tela.tela-hoje.modo-painel > .cabecalho { height: calc(100dvh - 32px); } }
+}
+::view-transition-group(*) { animation-duration: .38s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
+@media (min-width: 1024px) { #tela.tela-hoje > .cabecalho { view-transition-name: filtros-hoje; } }
