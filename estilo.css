@@ -1029,10 +1029,6 @@ a, button, .chip, .btn { touch-action: manipulation; }
   #tela.tela-hoje.modo-painel { display: grid !important; grid-template-columns: 250px minmax(0, 1fr); column-gap: 24px; align-items: start; }
   #tela.tela-hoje.modo-painel > * { grid-column: 2; }
   #tela.tela-hoje.modo-painel > .ola { grid-column: 1 / -1 !important; }
-  #tela.tela-hoje.modo-painel > .cabecalho { grid-column: 1 !important; grid-row: 2 / span 99 !important; width: auto !important; margin: 0 !important; display: block !important;
-    position: sticky !important; top: 16px !important; height: calc(100vh - 32px); max-height: none !important; overflow: auto !important; scrollbar-width: none;
-    border-radius: 28px !important; padding: 20px 14px 16px !important; box-shadow: 0 12px 40px rgba(30, 40, 80, .12) !important; }
-  #tela.tela-hoje.modo-painel > .cabecalho > :not(.painel-filtros) { display: none !important; }
   .painel-filtros { display: flex; flex-direction: column; min-height: 100%; }
   .painel-filtros h3 { font: 600 17px var(--serif); letter-spacing: -.01em; margin: 2px 8px 2px; }
   .pf-t { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #9AA0B4; margin: 16px 10px 6px; }
@@ -1056,7 +1052,6 @@ a, button, .chip, .btn { touch-action: manipulation; }
   .pf-lp { margin-top: auto; height: 40px; border-radius: 99px; border: 1px dashed #DADDE7; background: none; font: 600 13px var(--sans); color: #D73211; cursor: pointer; }
   .pf-lp:disabled { color: #B4B8C7; cursor: default; }
 
-  @supports (height: 100dvh) { #tela.tela-hoje.modo-painel > .cabecalho { height: calc(100dvh - 32px); } }
 }
 ::view-transition-group(*) { animation-duration: .38s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
@@ -1066,3 +1061,35 @@ a, button, .chip, .btn { touch-action: manipulation; }
 .cabecalho.fantasma .painel-filtros, .cabecalho.fantasma > * { pointer-events: none; }
 #lista .oferta, #lista .bloco-topo { will-change: auto; }
 #tela.palco-fantasma { position: fixed !important; inset: 0 !important; margin: 0 !important; padding: 0 !important; width: 0 !important; height: 0 !important; overflow: visible !important; pointer-events: none !important; z-index: 40; }
+
+/* v6.9 — painel separado (aside) + barra que surge no topo acompanhando a rolagem */
+@media (min-width: 1024px) {
+  #tela.tela-hoje.modo-painel > .painel-filtros { grid-column: 1 !important; grid-row: 2 / span 99 !important; position: sticky; top: 16px; height: calc(100vh - 32px);
+    overflow: auto; scrollbar-width: none; display: flex; flex-direction: column; padding: 20px 14px 16px; border-radius: 28px;
+    background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
+    box-shadow: 0 12px 40px rgba(30, 40, 80, .12), inset 0 0 0 1px rgba(255, 255, 255, .9); will-change: transform, opacity; }
+  #tela.tela-hoje.modo-painel > .cabecalho { position: fixed !important; top: 16px !important; left: 50%; margin: 0 !important; z-index: 30; opacity: 0; pointer-events: none;
+    grid-row: auto !important; grid-column: auto !important; transform: translateX(-50%); will-change: transform, opacity; }
+  #tela.tela-hoje .lado-filtros > *, #tela.tela-hoje #filtros > .chip { flex: none; }
+}
+/* v6.10 — com o painel aberto a lista já tem a largura final (mesmos cards), só deslocada; a coluna extra entra ao rolar */
+@media (min-width: 1024px) {
+  #tela.tela-hoje.modo-painel > #lista { width: calc(100% + 274px); will-change: transform; position: relative; z-index: 2; }
+  #tela.tela-hoje.modo-painel > .painel-filtros { z-index: 1; }
+}
+/* durante a passagem painel→barra, sem desfoque de fundo (pesado) — fundo quase sólido no lugar */
+@media (min-width: 1024px) {
+  #tela.tela-hoje.em-transicao > .cabecalho, #tela.tela-hoje.em-transicao > .painel-filtros { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(255, 255, 255, .97) !important; }
+  #tela.tela-hoje.modo-painel #lista .oferta { backface-visibility: hidden; }
+}
+/* desempenho: brilho da barra sem filtro de desfoque (só sombra) e painel sem desfoque de fundo */
+.barra-brilho::before { display: none; }
+.barra-brilho { box-shadow: 0 10px 34px var(--brilho), 0 0 0 4px rgba(110, 139, 255, .08); }
+@media (min-width: 1024px) {
+  #tela.tela-hoje.modo-painel > .painel-filtros { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255, 255, 255, .94); }
+  #tela.tela-hoje.modo-painel > .cabecalho { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(255, 255, 255, .97) !important; }
+}
+@media (min-width: 1024px) {
+  .abas { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(255, 255, 255, .92) !important; }
+  #tela.tela-hoje > .cabecalho { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(255, 255, 255, .96) !important; }
+}
