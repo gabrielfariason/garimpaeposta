@@ -18,15 +18,16 @@ button.on{background:#14161F;color:#fff;border-color:#14161F}
 </style></head><body>
 <h1>Exemplos visuais · novo design</h1><p class="s">Prévia (não é o app de verdade). Troca a paleta e o menu e vê na hora. Animação sutil ligada.</p>
 <div class="ctl">
-<div class="g"><b>Paleta</b><div id="p"><button data-v="G" class="on">Arco-íris Google</button><button data-v="P">Lilás + coral + menta</button><button data-v="Z">Azul + lilás</button></div></div>
-<div class="g"><b>Menu (celular)</b><div id="m"><button data-v="1" class="on">Pílula com +</button><button data-v="2">Barra colar link</button><button data-v="3">Menu atual</button></div></div>
+<div class="g"><b>Tela</b><div id="s"><button data-v="hoje" class="on">Hoje</button><button data-v="gerar">Gerar</button><button data-v="artes">Artes</button><button data-v="enviadas">Enviadas</button><button data-v="perfil">Perfil</button></div></div>
+<div class="g"><b>Paleta</b><div id="p"><button data-v="G">Arco-íris Google</button><button data-v="P">Lilás + coral + menta</button><button data-v="Z" class="on">Azul + lilás ✓</button></div></div>
+<div class="g"><b>Menu (celular)</b><div id="m"><button data-v="1" class="on">Pílula com + ✓</button><button data-v="2">Barra colar link</button><button data-v="3">Menu atual</button></div></div>
 <div class="g"><b>Animação</b><div id="a"><button data-v="1" class="on">Sutil</button><button data-v="0">Desligada</button></div></div>
 </div>
 <div class="wrap"><div class="fone"><iframe id="f"></iframe></div><div class="pc" id="pc"><iframe id="d"></iframe></div></div>
 <script>
-const st={p:'G',m:'1',a:'1'};
-function go(){const q=`p=${st.p}&anim=${st.a}`;f.src=`tela.html?${q}&m=${st.m}`;d.src=`tela.html?${q}&d=1`;esc()}
+const st={p:'Z',m:'1',a:'1',s:'hoje'};
+function go(){const q=`p=${st.p}&anim=${st.a}`;f.src=`tela.html?${q}&m=${st.m}&s=${st.s}`;d.src=`tela.html?${q}&d=1`;esc()}
 function esc(){const w=pc.clientWidth;d.style.transform=`scale(${w/1440})`}
-for(const k of['p','m','a'])document.getElementById(k).onclick=e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset.v;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));go()};
+for(const k of['s','p','m','a'])document.getElementById(k).onclick=e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset.v;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));go()};
 addEventListener('resize',esc);go();
 </script></body></html>
