@@ -1533,3 +1533,7 @@ html[data-tema="escuro"] .foto:not(:has(img)), html[data-tema="escuro"] .dt-foto
 
 /* tablet: igual ao celular — Enviar em cima, Selecionar + ⋯ embaixo */
 @media (min-width: 600px) and (max-width: 1023.98px) { .oferta .acoes:not(.fixas) .btn.wa { flex: 1 1 100%; } }
+
+/* ícones próprios (no lugar dos emojis) */
+img.emo { width: 1.2em; height: 1.2em; display: inline-block; vertical-align: -.24em; margin: 0 .04em; object-fit: contain; pointer-events: none; user-select: none; }
+html[data-tema="escuro"] img.emo { filter: drop-shadow(0 0 .5px rgba(255,255,255,.25)); }
