@@ -1029,7 +1029,7 @@ a, button, .chip, .btn { touch-action: manipulation; }
 /* v6.7 — PC: painel de filtros de ponta a ponta que vira barra no topo ao rolar */
 @media (min-width: 1024px) {
   #tela.tela-hoje:not(.modo-painel) .painel-filtros { display: none !important; }
-  #tela.tela-hoje.modo-painel { display: grid !important; grid-template-columns: 250px minmax(0, 1fr); column-gap: 24px; align-items: start; }
+  #tela.tela-hoje.modo-painel { display: grid !important; grid-template-columns: 225px minmax(0, 1fr); column-gap: 24px; align-items: start; }
   #tela.tela-hoje.modo-painel > * { grid-column: 2; }
   #tela.tela-hoje.modo-painel > .ola { grid-column: 1 / -1 !important; }
   .painel-filtros { display: flex; flex-direction: column; min-height: 100%; }
@@ -1077,7 +1077,7 @@ a, button, .chip, .btn { touch-action: manipulation; }
 }
 /* v6.10 — com o painel aberto a lista já tem a largura final (mesmos cards), só deslocada; a coluna extra entra ao rolar */
 @media (min-width: 1024px) {
-  #tela.tela-hoje.modo-painel > #lista { width: calc(100% + 274px); will-change: transform; position: relative; z-index: 2; }
+  #tela.tela-hoje.modo-painel > #lista { width: calc(100% + 249px); will-change: transform; position: relative; z-index: 2; }
   #tela.tela-hoje.modo-painel > .painel-filtros { z-index: 1; }
 }
 /* durante a passagem painel→barra, sem desfoque de fundo (pesado) — fundo quase sólido no lugar */
@@ -1330,7 +1330,7 @@ html[data-tema="escuro"] .envio-foto:not(:has(img)) { background: var(--sup2); }
 .aviso-semtag { box-sizing: border-box; }
 @media (min-width: 1024px) {
   #tela.tela-hoje.modo-painel > #lista > .aviso-semtag,
-  #tela.tela-hoje.modo-painel > #lista > .vazio { width: calc(100% - 274px); box-sizing: border-box; }
+  #tela.tela-hoje.modo-painel > #lista > .vazio { width: calc(100% - 249px); box-sizing: border-box; }
 }
 
 /* ============ Tema escuro: Grafite Brasa ============
@@ -1490,3 +1490,46 @@ html[data-tema="escuro"] .dt-link-topo .ok, html[data-tema="escuro"] .tag-loja.o
 html[data-tema="escuro"] .dt-cupom, html[data-tema="escuro"] .status-link.aviso, html[data-tema="escuro"] .tag-loja.manual .tl-est { color: #FFC27A; }
 html[data-tema="escuro"] .tela-hoje > .cabecalho .filtros-ativos button, html[data-tema="escuro"] .tela-hoje .limpar-lado, html[data-tema="escuro"] .pf-lp { color: #FF9A80; }
 html[data-tema="escuro"] .atalhos b em { color: var(--ouro3); }
+
+/* ===== PC: painel de filtros no topo (ao lado do menu) e "Garimpando ofertas" como cabeçalho da lista ===== */
+@media (min-width: 1024px) {
+  #tela.tela-hoje.modo-painel > .ola { grid-column: 2 !important; }
+  #tela.tela-hoje.modo-painel > .painel-filtros { grid-row: 1 / span 99 !important; padding: 18px 11px 14px; }
+  .tela-hoje .ola #resumo, .tela-hoje .ola #status-chip { display: none !important; }
+  #tela .resumo.resumo-cab { display: flex !important; align-items: center; gap: 10px; max-width: none; margin: 4px 0 14px !important; padding: 0 2px 12px !important;
+    background: transparent !important; box-shadow: none !important; border-radius: 0 !important; border-bottom: 1px solid rgb(var(--tinta-rgb) / .08); min-height: 0; position: relative; }
+  #tela.tela-hoje.modo-painel > #lista > .resumo-cab { width: calc(100% - 249px); }
+  #tela .resumo-cab .blob { width: 20px; height: 20px; }
+  #tela .resumo-cab .resumo-txt { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+  #tela .resumo-cab .resumo-txt b { font-size: 15px; flex: none; }
+  #tela .resumo-cab .resumo-txt span { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #tela .resumo-cab .resumo-txt .so-desktop { display: inline; }
+  #tela .resumo-cab::after { left: auto; right: 2px; bottom: -1px; width: 180px; height: 2px; }
+  .tela-hoje #lista > .dica.so-celular { display: none; }
+}
+
+/* Enviadas: rótulo curto em celular pequeno */
+.mini-acoes .l-curto { display: none; }
+@media (max-width: 400px) { .mini-acoes .l-longo { display: none; } .mini-acoes .l-curto { display: inline; } }
+
+/* foto que a loja tirou do ar: em vez de um quadrado vazio, um ícone discreto de sacola */
+.foto:not(:has(img)), .dt-foto:not(:has(img)), .envio-foto:not(:has(img)), .mini:not(:has(img)) {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239AA0B4' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='8' width='14' height='12' rx='2.5'/%3E%3Cpath d='M9 10V7a3 3 0 0 1 6 0v3'/%3E%3C/svg%3E") center / 30% no-repeat, var(--sup2) !important; }
+html[data-tema="escuro"] .foto:not(:has(img)), html[data-tema="escuro"] .dt-foto:not(:has(img)), html[data-tema="escuro"] .envio-foto:not(:has(img)), html[data-tema="escuro"] .mini:not(:has(img)) {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A7E74' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='8' width='14' height='12' rx='2.5'/%3E%3Cpath d='M9 10V7a3 3 0 0 1 6 0v3'/%3E%3C/svg%3E") center / 30% no-repeat, var(--sup2) !important; }
+
+/* PC estreito (1024–1279): barra de filtros flutuante cabe numa linha só */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  #tela.tela-hoje > .cabecalho { flex-wrap: nowrap !important; }
+  #tela.tela-hoje > .cabecalho .chip, #tela.tela-hoje .lado-filtros .gb { font-size: 12px !important; padding: 0 10px !important; height: 34px !important; }
+  #tela.tela-hoje #filtros .chip { padding: 0 10px !important; height: 34px !important; }
+}
+
+/* cards estreitos (tablet e PC): Enviar · Selecionar · ⋯ sempre na mesma linha (no celular continua em 2 linhas) */
+@media (min-width: 1024px) {
+  .oferta .acoes:not(.fixas) { flex-wrap: nowrap; }
+  .oferta .acoes:not(.fixas) .btn { min-width: 0; overflow: hidden; text-overflow: ellipsis; padding: 8px 8px; }
+}
+
+/* tablet: igual ao celular — Enviar em cima, Selecionar + ⋯ embaixo */
+@media (min-width: 600px) and (max-width: 1023.98px) { .oferta .acoes:not(.fixas) .btn.wa { flex: 1 1 100%; } }
