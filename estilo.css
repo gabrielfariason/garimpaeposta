@@ -1302,3 +1302,24 @@ body.com-selecao #tela { padding-bottom: 150px; }
   .barra-sel button { padding: 10px 10px; }
   .barra-sel .bs-n { padding: 0 4px 0 6px; }
 }
+
+/* aviso de loja sem tag */
+.sem-tag { font-style: normal; font-size: 10.5px; font-weight: 700; color: #B4540A; background: #FFF1DE; border-radius: 99px; padding: 2px 7px; margin-left: 6px; vertical-align: 1px; white-space: nowrap; }
+.pf-r .pf-loja { display: inline-flex; align-items: center; flex: 1; min-width: 0; }
+.chip .sem-tag { margin-left: 5px; }
+.aviso-semtag { border-radius: 18px; padding: 12px 14px; margin: 0 0 14px; background: linear-gradient(180deg, #FFF8EC, #FFF3E0); box-shadow: inset 0 0 0 1px rgba(214, 120, 20, .18); }
+.aviso-semtag p { margin: 0; font-size: 13.5px; line-height: 1.45; color: #5B3B12; }
+.aviso-semtag p + p { margin-top: 8px; }
+.aviso-semtag .ast-acoes { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.aviso-semtag .ast-acoes .btn { padding: 8px 14px; font-size: 13px; min-height: 0; }
+/* enviadas: título abre detalhes */
+.envio-titulo { all: unset; display: block; font-weight: 700; cursor: pointer; line-height: 1.3; }
+.envio-titulo:hover { text-decoration: underline; text-underline-offset: 3px; }
+.envio-foto[data-det-env] { cursor: pointer; }
+.mini-acoes .mais-det { flex: 0 0 auto; }
+/* com o painel de filtros aberto a lista é mais larga (coluna extra fora da tela): avisos e "vazio" ficam na área visível */
+.aviso-semtag { box-sizing: border-box; }
+@media (min-width: 1024px) {
+  #tela.tela-hoje.modo-painel > #lista > .aviso-semtag,
+  #tela.tela-hoje.modo-painel > #lista > .vazio { width: calc(100% - 274px); box-sizing: border-box; }
+}
