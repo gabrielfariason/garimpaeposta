@@ -1480,3 +1480,13 @@ html[data-tema="escuro"] .tb-bola .sol { opacity: 0; transform: translate(-50%, 
 html:not([data-tema="escuro"]) .tb-bola .lua path { fill: #2A1E16; }
 html:not([data-tema="escuro"]) .tb-bola .lua { filter: none; }
 html[data-tema="escuro"] .tb-bola .sol { fill: #FFD08A; stroke: #FFD08A; filter: drop-shadow(0 0 6px rgba(255, 170, 70, .75)); }
+/* textos coloridos legíveis no escuro (cores do claro eram escuras demais) */
+html[data-tema="escuro"] .faixa-cal small { color: #D9B48C; }
+html[data-tema="escuro"] .faixa-cal > i, html[data-tema="escuro"] .faixa-ativa button,
+html[data-tema="escuro"] .dt-link-topo .falta, html[data-tema="escuro"] .tag-loja.falta .tl-est { color: #FF9A6A; }
+html[data-tema="escuro"] .status-link.ok, html[data-tema="escuro"] .teste-linha.ok b, html[data-tema="escuro"] .etapas div.feita,
+html[data-tema="escuro"] .dt-eco, html[data-tema="escuro"] .dt-chip.ok, html[data-tema="escuro"] .selo-preco,
+html[data-tema="escuro"] .dt-link-topo .ok, html[data-tema="escuro"] .tag-loja.ok .tl-est { color: #5FD3A8; }
+html[data-tema="escuro"] .dt-cupom, html[data-tema="escuro"] .status-link.aviso, html[data-tema="escuro"] .tag-loja.manual .tl-est { color: #FFC27A; }
+html[data-tema="escuro"] .tela-hoje > .cabecalho .filtros-ativos button, html[data-tema="escuro"] .tela-hoje .limpar-lado, html[data-tema="escuro"] .pf-lp { color: #FF9A80; }
+html[data-tema="escuro"] .atalhos b em { color: var(--ouro3); }
